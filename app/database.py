@@ -200,7 +200,8 @@ def seed_data() -> None:
     """Inserta especialidades, médicos, pacientes y turnos ficticios iniciales."""
     with get_connection() as conn:
         cursor = conn.cursor()
-        count = cursor.execute("SELECT COUNT(*) FROM especialidades").fetchone()[0]
+        cursor.execute("SELECT COUNT(*) FROM especialidades")
+        count = cursor.fetchone()[0]
         if count > 0:
             return
 
