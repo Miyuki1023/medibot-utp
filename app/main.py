@@ -86,7 +86,7 @@ if vista == "💬 Chat de Atención":
             {
                 "role": "assistant",
                 "content": (
-                    f"¡Hola! Soy **MediBot**, asistente virtual del **{INFO_CENTRO['nombre']}". "
+                    f"¡Hola! Soy **MediBot**, asistente virtual del **{INFO_CENTRO['nombre']}**. "
                     "¿En qué puedo ayudarte hoy? Puedes consultarme por nuestras especialidades "
                     "y horarios, o pedirme agendar un turno médico."
                 ),
