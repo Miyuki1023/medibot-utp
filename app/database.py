@@ -54,6 +54,9 @@ def _get_conn_params() -> Dict[str, Any]:
         hostport, dbname = hostpart.split("/", 1)
     else:
         hostport, dbname = hostpart, ""
+    # Quitar parámetros de query (ej. ?sslmode=require) del dbname
+    if "?" in dbname:
+        dbname = dbname.split("?", 1)[0]
     if ":" in hostport:
         host, port = hostport.split(":", 1)
     else:
@@ -64,6 +67,7 @@ def _get_conn_params() -> Dict[str, Any]:
         "password": password,
         "host": host,
         "port": port,
+        "sslmode": "require",
     }
 
 
